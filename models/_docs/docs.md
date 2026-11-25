@@ -145,3 +145,18 @@ Django signal on the openedx-core `StudentCompetencyCriteriaGroupStatus` model, 
 course-level groups only. It is the only place AttemptedNotDemonstrated is stored per
 competency and course.
 {% enddocs %}
+
+{% docs competency_criterion_source %}
+One openedx-core `CompetencyCriterion`: a subsection assessed for one competency, with its
+effective mastery rule (the criterion's override, else its rule profile's rule) resolved by
+openedx-core's `get_effective_competency_rule()`. Sent on `post_save` of the criterion, and of its rule
+profile, which re-sends every criterion that uses it. That re-send is best effort: if it fails
+partway, the remaining criteria keep the old rule until
+`dump_data_to_clickhouse --object competency_criterion` is run.
+{% enddocs %}
+
+{% docs student_competency_criterion_status_source %}
+A learner's status on one competency criterion, from the `post_save` Django signal on the
+openedx-core `StudentCompetencyCriterionStatus` model. The criterion's competency, subsection
+and course are denormalized; its rule is not, because it can change.
+{% enddocs %}
