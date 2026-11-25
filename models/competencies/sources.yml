@@ -78,3 +78,123 @@ sources:
           - name: time_last_dumped
             description: '{{ doc("time_last_dumped") }}'
             type: String
+
+      - name: competency_criterion
+        description: '{{ doc("competency_criterion_source") }}'
+        columns:
+          - name: id
+            description: '{{ doc("id") }}'
+            type: Int64
+          - name: uuid
+            description: "The criterion's openedx-core uuid"
+            type: UUID
+          - name: group_id
+            description: "The openedx-core leaf criteria group the criterion belongs to"
+            type: Int64
+          - name: tag_id
+            description: "Foreign key to the competency tag the criterion assesses"
+            type: Int64
+          - name: taxonomy_id
+            description: "Foreign key to the competency's taxonomy"
+            type: Int64
+          - name: object_id
+            description: "The usage key of the assessed subsection"
+            type: String
+          - name: course_key
+            description: "The course run of the course-level group above the criterion"
+            type: String
+          - name: rule_source
+            description: "Where the effective rule comes from: profile or override"
+            type: LowCardinality(String)
+          - name: rule_profile_id
+            description: "The openedx-core rule profile id, null for an override"
+            type: Nullable(Int64)
+          - name: rule_type
+            description: "The effective rule type, such as Grade"
+            type: LowCardinality(String)
+          - name: rule_payload
+            description: "The effective rule payload as JSON, such as {\"op\": \"gte\", \"scale\": \"percent\", \"value\": 0.8}"
+            type: String
+          - name: archived
+            description: "1 if the criterion is archived"
+            type: UInt8
+          - name: dump_id
+            description: '{{ doc("dump_id") }}'
+            type: UUID
+          - name: time_last_dumped
+            description: '{{ doc("time_last_dumped") }}'
+            type: String
+
+      - name: student_competency_criterion_status
+        description: '{{ doc("student_competency_criterion_status_source") }}'
+        columns:
+          - name: id
+            description: '{{ doc("id") }}'
+            type: Int64
+          - name: actor_id
+            description: "The learner's xAPI actor id"
+            type: String
+          - name: criterion_id
+            description: "Foreign key to the competency criterion"
+            type: Int64
+          - name: tag_id
+            description: "Foreign key to the competency tag the criterion assesses"
+            type: Int64
+          - name: taxonomy_id
+            description: "Foreign key to the competency's taxonomy"
+            type: Int64
+          - name: object_id
+            description: "The usage key of the assessed subsection"
+            type: String
+          - name: course_key
+            description: "The course run of the course-level group above the criterion"
+            type: String
+          - name: status_id
+            description: "Mastery status (openedx-core MasteryStatus): 10 AttemptedNotDemonstrated, 30 Demonstrated"
+            type: UInt8
+          - name: status_name
+            description: "Mastery status name"
+            type: LowCardinality(String)
+          - name: created
+            description: "When the learner was first graded on the criterion"
+            type: String
+          - name: modified
+            description: "When the status last changed"
+            type: String
+          - name: dump_id
+            description: '{{ doc("dump_id") }}'
+            type: UUID
+          - name: time_last_dumped
+            description: '{{ doc("time_last_dumped") }}'
+            type: String
+
+      - name: course_enrollment
+        description: "Course enrollments from the CourseEnrollment model: dumped on every enrollment change and in full by the nightly dump, which appends a new copy of every row"
+        columns:
+          - name: id
+            description: '{{ doc("id") }}'
+            type: Int32
+          - name: course_key
+            description: '{{ doc("course_key") }}'
+            type: String
+          - name: created
+            description: "When the learner first enrolled"
+            type: String
+          - name: is_active
+            description: "False once the learner unenrolled"
+            type: Bool
+          - name: mode
+            description: "The enrollment mode, such as audit or verified"
+            type: LowCardinality(String)
+          - name: username
+            description: '{{ doc("username") }}'
+            type: String
+          - name: user_id
+            description: "The user id"
+            type: Int32
+          - name: dump_id
+            description: '{{ doc("dump_id") }}'
+            type: UUID
+          - name: time_last_dumped
+            description: '{{ doc("time_last_dumped") }}'
+            type: String

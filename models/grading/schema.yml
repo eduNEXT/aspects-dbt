@@ -76,6 +76,39 @@ models:
         data_type: String
         description: "The most recent approving_state of the learner's grade"
 
+  - name: dim_learner_subsection_grades
+    docs:
+        node_color: '{{ var("color_xapi") }}'
+    description: "One row per learner and graded subsection: best, latest and first/last grade times, from the subsection grade xAPI statements"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: subsection_block_id
+        data_type: String
+        description: "The subsection's usage key"
+      - name: grade_writes
+        data_type: UInt64
+        description: "How many times the LMS wrote this learner's grade for the subsection: submissions, rescores, overrides and regrades, not attempts"
+      - name: best_grade
+        data_type: Float64
+        description: "The highest subsection grade the learner ever had, between 0 and 1"
+      - name: latest_grade
+        data_type: Float64
+        description: "The learner's current subsection grade, between 0 and 1"
+      - name: first_graded_at
+        data_type: DateTime
+        description: "When the LMS first wrote the learner's grade for the subsection"
+      - name: last_graded_at
+        data_type: DateTime
+        description: "When the LMS last wrote the learner's grade for the subsection"
+
   - name: dim_student_status
     description: "One record per learner per course for the most recent grade and enrollment status"
     columns:
